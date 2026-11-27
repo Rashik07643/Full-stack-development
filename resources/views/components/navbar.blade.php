@@ -1,23 +1,46 @@
 <nav class="navbar">
     <div class="container navbar-content">
-        <a href="{{ route('students.index') }}" class="navbar-brand">
+        <a href="{{ url('/') }}" class="navbar-brand">
             Training Institute
         </a>
-
         <div class="navbar-links">
-            <a
-                href="{{ route('students.index') }}"
-                class="{{ request()->routeIs('students.*') ? 'active' : '' }}"
-            >
-                Students
-            </a>
-
-            <a
-                href="{{ route('courses.index') }}"
-                class="{{ request()->routeIs('courses.*') ? 'active' : '' }}"
-            >
-                Courses
-            </a>
+            @auth
+                <a
+                    href="{{ route('students.index') }}"
+                    class="{{ request()->routeIs('students.*') ? 'active' : '' }}"
+                >
+                    Students
+                </a>
+                <a
+                    href="{{ route('courses.index') }}"
+                    class="{{ request()->routeIs('courses.*') ? 'active' : '' }}"
+                >
+                    Courses
+                </a>
+                <span class="navbar-user">
+                    {{ auth()->user()->name }}
+                </span>
+                <form action="{{ route('logout') }}" method="POST" class="inline-form">
+                    @csrf
+                    <button type="submit" class="btn">
+                        Logout
+                    </button>
+                </form>
+            @endauth
+            @guest
+                <a
+                    href="{{ route('login') }}"
+                    class="{{ request()->routeIs('login') ? 'active' : '' }}"
+                >
+                    Login
+                </a>
+                <a
+                    href="{{ route('register') }}"
+                    class="{{ request()->routeIs('register') ? 'active' : '' }}"
+                >
+                    Register
+                </a>
+            @endguest
         </div>
     </div>
 </nav>

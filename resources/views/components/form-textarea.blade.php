@@ -10,7 +10,6 @@
         {{ $label }}
     </label>
 
-```
 <textarea
     id="{{ $name }}"
     name="{{ $name }}"
@@ -21,6 +20,5 @@
 @error($name)
     <p class="field-error">{{ $message }}</p>
 @enderror
-```
 
 </div>
