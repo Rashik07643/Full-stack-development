@@ -8,12 +8,59 @@ use Illuminate\Validation\Rule;
 
 class StudentController extends Controller
 {
+    // Workshop 5: Return only the page view
     public function index()
     {
-        $students = Student::all();
+        return view('student.list');
+    }
 
-        return view('student.list', [
+    // Workshop 5: Student search and pagination
+    public function data(Request $request)
+    {
+        $validated = $request->validate([
+            'search' => 'nullable|string|max:255',
+            'page' => 'nullable|integer|min:1',
+        ]);
+
+        $search = trim($validated['search'] ?? '');
+        $page = (int) ($validated['page'] ?? 1);
+        $perPage = 10;
+
+        $query = Student::query();
+
+        // Search by name, email or phone
+        if ($search !== '') {
+            $query->where(function ($query) use ($search) {
+                $query->where('name', 'like', '%' . $search . '%')
+                    ->orWhere('email', 'like', '%' . $search . '%')
+                    ->orWhere('phone', 'like', '%' . $search . '%');
+            });
+        }
+
+        // Calculate pagination information
+        $total = $query->count();
+
+        $lastPage = max(1, (int) ceil($total / $perPage));
+
+        $page = min($page, $lastPage);
+
+        // Retrieve only the requested page
+        $students = $query
+            ->orderBy('id', 'desc')
+            ->skip(($page - 1) * $perPage)
+            ->take($perPage)
+            ->get([
+                'id',
+                'name',
+                'email',
+                'phone',
+            ]);
+
+        return response()->json([
             'students' => $students,
+            'current_page' => $page,
+            'last_page' => $lastPage,
+            'total' => $total,
         ]);
     }
 

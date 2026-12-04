@@ -20,6 +20,37 @@ class CourseController extends Controller
         ]);
     }
 
+    // Workshop 5: Server-side course search
+    public function search(Request $request)
+    {
+        $validated = $request->validate([
+            'search' => 'nullable|string|max:255',
+        ]);
+
+        $search = trim($validated['search'] ?? '');
+
+        $user = $request->user();
+
+        $query = $user->role === 'admin'
+            ? Course::query()
+            : $user->courses();
+
+        if ($search !== '') {
+            $query->where('name', 'like', '%' . $search . '%');
+        }
+
+        $courses = $query->latest()->get([
+            'id',
+            'name',
+            'duration',
+            'fee',
+            'difficulty',
+            'is_active',
+        ]);
+
+        return response()->json($courses);
+    }
+
     public function create()
     {
         return view('course.create');

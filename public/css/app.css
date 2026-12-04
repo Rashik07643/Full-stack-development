@@ -273,3 +273,49 @@ table td:last-child {
         font-size: 0.9rem;
     }
 }
+
+/* Workshop 5: Search inputs */
+
+#course-search,
+#student-search {
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+/* Workshop 5: Pagination */
+
+#student-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+#student-page {
+    font-weight: 600;
+    color: #334155;
+}
+
+#student-pagination button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Workshop 5: Fetch error messages */
+
+#course-search-error,
+#student-error {
+    color: #b91c1c;
+    background-color: #fee2e2;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 16px;
+}
+
+#course-search-error[hidden],
+#student-error[hidden] {
+    display: none;
+}
