@@ -7,17 +7,22 @@
 
     <title>{{ $title ?? 'Training Institute Management System' }}</title>
 
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
+
+<body class="min-h-screen flex flex-col bg-gray-50 text-gray-900 antialiased">
+
     <x-navbar />
 
-    <main class="container">
+    <main class="flex-1 w-full min-w-0 max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
+
         <x-alert />
 
         {{ $slot }}
+
     </main>
 
     <x-footer />
+
 </body>
 </html>

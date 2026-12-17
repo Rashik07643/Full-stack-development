@@ -1,24 +1,30 @@
 @props([
-'name',
-'label',
-'value' => '',
-'rows' => 4,
+    'name',
+    'label',
+    'value' => '',
+    'rows' => 4,
 ])
 
-<div class="form-group">
-    <label for="{{ $name }}" class="form-label">
+<div class="mb-5">
+    <label for="{{ $name }}"
+           class="block mb-2 text-sm font-semibold text-gray-700">
         {{ $label }}
     </label>
 
-<textarea
-    id="{{ $name }}"
-    name="{{ $name }}"
-    rows="{{ $rows }}"
-    class="form-control"
->{{ old($name, $value) }}</textarea>
+    <textarea
+        id="{{ $name }}"
+        name="{{ $name }}"
+        rows="{{ $rows }}"
+        {{ $attributes->class([
+            'block w-full rounded-lg border bg-white px-4 py-3 text-gray-900 outline-none transition focus:ring-2',
+            'border-gray-300 focus:border-blue-500 focus:ring-blue-200' => !$errors->has($name),
+            'border-red-500 focus:ring-red-200' => $errors->has($name),
+        ]) }}
+    >{{ old($name, $value) }}</textarea>
 
-@error($name)
-    <p class="field-error">{{ $message }}</p>
-@enderror
-
+    @error($name)
+        <p class="mt-1 text-sm text-red-600">
+            {{ $message }}
+        </p>
+    @enderror
 </div>

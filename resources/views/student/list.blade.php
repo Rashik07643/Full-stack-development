@@ -1,60 +1,67 @@
 <x-layouts.app title="Students">
-    <h1>Students</h1>
+    <h1 class="mb-6 text-3xl font-bold text-gray-900">Students</h1>
 
     <p>
         <a href="{{ route('students.create') }}"
-           class="btn btn-primary">
+           class="inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium cursor-pointer transition bg-blue-600 text-white hover:bg-blue-700">
             Add Student
         </a>
     </p>
 
     {{-- Workshop 5: Student search --}}
-    <div class="form-group">
-        <label for="student-search">Search Students</label>
+    <div class="my-6 space-y-2">
+        <label class="block text-sm font-semibold text-gray-700" for="student-search">Search Students</label>
 
         <input
             type="search"
+            class="block w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
             id="student-search"
             placeholder="Search by name, email or phone..."
             autocomplete="off"
         >
     </div>
 
-    <p id="student-error" role="alert" hidden></p>
+    <p id="student-error" class="mb-4 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700" role="alert" hidden></p>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
+    <div class="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
+    <table class="w-full border-collapse text-left text-sm">
+        <thead class="bg-gray-100 text-xs uppercase tracking-wide text-gray-600">
+            <tr class="border-b border-gray-200 last:border-0 hover:bg-gray-50">
+                <th class="whitespace-nowrap px-4 py-4 font-semibold">ID</th>
+                <th class="whitespace-nowrap px-4 py-4 font-semibold">Name</th>
+                <th class="whitespace-nowrap px-4 py-4 font-semibold">Email</th>
+                <th class="whitespace-nowrap px-4 py-4 font-semibold">Phone</th>
+                <th class="whitespace-nowrap px-4 py-4 font-semibold">Actions</th>
             </tr>
         </thead>
 
         <tbody id="student-table-body">
-            {{-- Students will be loaded using Fetch API --}}
+            <tr>
+                <td colspan="5" class="px-4 py-10 text-center text-gray-500">
+                    Loading students...
+                </td>
+            </tr>
         </tbody>
     </table>
+    </div>
 
     {{-- Workshop 5: Pagination controls --}}
-    <div id="student-pagination">
+    <div id="student-pagination" class="mt-6 flex flex-wrap items-center justify-center gap-4">
         <button
             type="button"
             id="student-previous"
-            class="btn"
+            class="inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium cursor-pointer transition bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
             disabled
         >
             Previous
         </button>
 
-        <span id="student-page">Page 1</span>
+        <span id="student-page" class="text-sm font-medium text-gray-600">Page 1</span>
 
         <button
             type="button"
             id="student-next"
-            class="btn"
+            class="inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium cursor-pointer transition bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
             disabled
         >
             Next
@@ -172,8 +179,8 @@
         function renderStudents(data) {
             if (data.students.length === 0) {
                 return `
-                    <tr>
-                        <td colspan="5">
+                    <tr class="border-b border-gray-200 last:border-0 hover:bg-gray-50">
+                        <td colspan="5" class="px-4 py-10 text-center text-gray-500">
                             No students found.
                         </td>
                     </tr>
@@ -190,27 +197,27 @@
                 const id = Number(student.id);
 
                 studentTableRows += `
-                    <tr>
-                        <td>${id}</td>
+                    <tr class="border-b border-gray-200 last:border-0 hover:bg-gray-50">
+                        <td class="px-4 py-4 align-middle text-gray-700">${id}</td>
 
-                        <td>${escapeHtml(student.name)}</td>
+                        <td class="px-4 py-4 align-middle text-gray-700">${escapeHtml(student.name)}</td>
 
-                        <td>${escapeHtml(student.email)}</td>
+                        <td class="px-4 py-4 align-middle text-gray-700">${escapeHtml(student.email)}</td>
 
-                        <td>${escapeHtml(student.phone)}</td>
+                        <td class="px-4 py-4 align-middle text-gray-700">${escapeHtml(student.phone)}</td>
 
-                        <td>
-                            <div class="actions">
+                        <td class="px-4 py-4 align-middle text-gray-700">
+                            <div class="flex flex-wrap items-center gap-2">
                                 <a
                                     href="/students/${id}"
-                                    class="btn btn-secondary"
+                                    class="inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium cursor-pointer transition bg-gray-200 text-gray-700 hover:bg-gray-300"
                                 >
                                     View
                                 </a>
 
                                 <a
                                     href="/students/${id}/edit"
-                                    class="btn btn-primary"
+                                    class="inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium cursor-pointer transition bg-blue-600 text-white hover:bg-blue-700"
                                 >
                                     Edit
                                 </a>
@@ -218,7 +225,7 @@
                                 <form
                                     action="/students/${id}"
                                     method="POST"
-                                    class="inline-form"
+                                    class="inline-flex"
                                     onsubmit="return confirm('Are you sure you want to delete this student?')"
                                 >
                                     <input
@@ -235,7 +242,7 @@
 
                                     <button
                                         type="submit"
-                                        class="btn"
+                                        class="inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium cursor-pointer transition bg-red-600 text-white hover:bg-red-700"
                                     >
                                         Delete
                                     </button>
